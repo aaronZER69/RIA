@@ -21,12 +21,13 @@ usecase "Demander un Devis" as UC6
 
 Visiteur --> UC1
 Visiteur --> UC2
-UC2 --> UC3
-UC3 --> UC4
-UC3 --> UC5
 Visiteur --> UC6
 
-' --- Cas d'utilisation : Métadonnées du SIA ---
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<extend>>
+UC3 ..> UC5 : <<include>>
+
+' --- Métadonnées du SIA ---
 usecase "Saisir Métadonnées du SIA" as UC7
 Fournisseur --> UC7
 Fournisseur --> UC2
@@ -37,8 +38,8 @@ usecase "Identifier Risques" as UC9
 usecase "Définir Mesures\nd'Atténuation" as UC10
 
 Conformite --> UC8
-UC8 --> UC9
-UC8 --> UC10
+UC8 ..> UC9 : <<include>>
+UC8 ..> UC10 : <<include>>
 
 ' --- Données et qualité ---
 usecase "Enregistrer Jeux\nde Données" as UC11
@@ -47,7 +48,7 @@ usecase "Documenter Procédures\nde Nettoyage" as UC13
 
 DataSci --> UC11
 DataSci --> UC12
-UC12 --> UC13
+UC12 ..> UC13 : <<include>>
 
 ' --- Documentation Technique ---
 usecase "Générer Documentation\nTechnique (Annexe IV)" as UC14
@@ -56,14 +57,14 @@ usecase "Exporter Rapport PDF" as UC16
 
 Conformite --> UC14
 Fournisseur --> UC15
-UC14 --> UC16
+UC14 ..> UC16 : <<extend>>
 
 ' --- Journalisation ---
 usecase "Consulter / Exporter Logs" as UC17
 usecase "Assurer Traçabilité" as UC18
 
 MLOps --> UC17
-UC17 --> UC18
+UC17 ..> UC18 : <<include>>
 
 ' --- Auto-évaluation ---
 usecase "Lancer Auto-Évaluation\nde Conformité" as UC19
@@ -71,20 +72,21 @@ usecase "Remplir Checklist\nRéglementaire RIA" as UC20
 usecase "Compiler Rapport\nde Conformité" as UC21
 
 Conformite --> UC19
-UC19 --> UC20
 Auditeur --> UC21
-UC20 --> UC21
 
-' --- Déclaration UE et Enregistrement ---
+UC19 ..> UC20 : <<include>>
+UC20 ..> UC21 : <<include>>
+
+' --- Déclaration UE ---
 usecase "Générer Déclaration\nde Conformité UE" as UC22
 usecase "Préparer Enregistrement\nau Registre Européen" as UC23
 usecase "Soumettre au Registre\nUE des SIA" as UC24
 
 Conformite --> UC22
 Conformite --> UC23
-UC23 --> UC24
+UC23 ..> UC24 : <<include>>
 
-' --- Surveillance Post-Mise sur le Marché ---
+' --- Surveillance Post-Marché ---
 usecase "Déclarer Incident Grave" as UC25
 usecase "Mettre à jour Surveillance\nPost-Marché" as UC26
 usecase "Analyser Incidents" as UC27
@@ -92,7 +94,8 @@ usecase "Analyser Incidents" as UC27
 MLOps --> UC25
 MLOps --> UC26
 Conformite --> UC27
-UC25 --> UC27
-UC26 --> UC27
+
+UC25 ..> UC27 : <<extend>>
+UC26 ..> UC27 : <<include>>
 
 @enduml
