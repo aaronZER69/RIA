@@ -1,0 +1,174 @@
+/* =============================== */
+/*       GLOBAL & RESET            */
+/* =============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+/* Root container */
+#root {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: box-shadow 0.4s ease;
+}
+#root:hover {
+  box-shadow: 0 35px 60px rgba(0,0,0,0.12);
+}
+
+/* =============================== */
+/*            LOGO                 */
+/* =============================== */
+
+.logo {
+  height: 5.5em;
+  padding: 1em;
+  transition: filter 300ms, transform 300ms ease;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 18px rgba(100,108,255,0.65));
+  transform: scale(1.12) rotate(1deg);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 20px rgba(97,218,251,0.65));
+}
+
+/* Clean, smooth spin animation */
+@keyframes logo-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 18s linear;
+  }
+}
+
+/* =============================== */
+/*           CARDS                 */
+/* =============================== */
+
+.card {
+  padding: 1.7em;
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+  transition: transform 200ms ease, box-shadow 250ms ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.10);
+}
+
+/* =============================== */
+/*           TYPOGRAPHY            */
+/* =============================== */
+
+.read-the-docs {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.text-gray-900 { color: #111827; }
+.text-gray-600 { color: #4b5563; }
+.text-sm { font-size: 0.9rem; }
+.text-center { text-align: center; }
+
+/* =============================== */
+/*            BUTTONS              */
+/* =============================== */
+
+button {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #ffffff;
+  padding: 0.85em 1.6em;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(79,70,229,0.25);
+  transition: transform 150ms ease, box-shadow 200ms ease, background 250ms ease;
+}
+
+button:hover {
+  transform: scale(1.07) translateY(-2px);
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  box-shadow: 0 12px 26px rgba(79,70,229,0.35);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  background: #cbd5e1;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* =============================== */
+/*             LINKS               */
+/* =============================== */
+
+a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 200ms ease;
+}
+a:hover {
+  color: #4338ca;
+  text-decoration: underline;
+}
+
+/* =============================== */
+/*       TAILWIND REPLACEMENTS     */
+/* =============================== */
+
+.min-h-screen { min-height: 100vh; }
+
+.bg-gradient-to-br {
+  background: linear-gradient(to bottom right, #eef2ff, #c7d2fe);
+}
+
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.p-4 { padding: 1rem; }
+
+.rounded-lg { border-radius: 12px; }
+.rounded-2xl { border-radius: 20px; }
+
+.shadow-2xl {
+  box-shadow: 0 22px 45px rgba(0,0,0,0.18);
+}
+
+.bg-indigo-600 { background-color: #4f46e5; }
+.hover\:bg-indigo-700:hover { background-color: #4338ca; }
+
+.transition { transition: all 0.25s ease; }
+
+.font-semibold { font-weight: 600; }
+.text-lg { font-size: 1.125rem; }
+.gap-2 { gap: 0.5rem; }
